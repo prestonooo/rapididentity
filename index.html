@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>rapididentity</title>
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0; height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(to bottom right,#0f172a,#1e293b);
+      color: white;
+    }
+    h1{font-size:2rem;margin-bottom:1rem}
+    form{display:flex;gap:.5rem;width:90%;max-width:480px}
+    input{flex:1;padding:.75rem 1rem;border:none;border-radius:.75rem;
+      background:rgba(255,255,255,.1);color:white;font-size:1rem}
+    button{padding:.75rem 1rem;border:none;border-radius:.75rem;
+      background:#38bdf8;color:black;font-weight:600;cursor:pointer}
+    button:hover{background:#0ea5e9}
+  </style>
+</head>
+<body>
+  <h1>rapididentity</h1>
+  <form id="form">
+    <input id="url" placeholder="Enter any website (e.g. youtube.com)" />
+    <button>Go</button>
+  </form>
+  <script>
+    const f=document.getElementById('form'), i=document.getElementById('url');
+    f.addEventListener('submit',e=>{
+      e.preventDefault();
+      let v=i.value.trim(); if(!v)return;
+      if(!/^https?:\\/\\//i.test(v))v='https://'+v;
+      location.href=v;
+    });
+  </script>
+</body>
+</html>
